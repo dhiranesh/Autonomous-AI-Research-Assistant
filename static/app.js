@@ -39,15 +39,15 @@ document.addEventListener("DOMContentLoaded", () => {
       uploadWrapper.addEventListener(eventName, (e) => {
         e.preventDefault();
         uploadWrapper.style.borderColor = "var(--secondary)";
-        uploadWrapper.style.background = "rgba(6, 182, 212, 0.1)";
+        uploadWrapper.style.background = "rgba(0, 113, 227, 0.08)";
       }, false);
     });
 
     ["dragleave", "drop"].forEach(eventName => {
       uploadWrapper.addEventListener(eventName, (e) => {
         e.preventDefault();
-        uploadWrapper.style.borderColor = "rgba(255, 255, 255, 0.15)";
-        uploadWrapper.style.background = "rgba(0, 0, 0, 0.15)";
+        uploadWrapper.style.borderColor = "rgba(0, 0, 0, 0.15)";
+        uploadWrapper.style.background = "rgba(255, 255, 255, 0.4)";
       }, false);
     });
   }
@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
             previewContainer.innerHTML = `<img src="${paperData.filepath}" class="document-preview-image" alt="Uploaded Document"/>`;
             previewContainer.style.display = "flex";
           } else {
-            previewContainer.innerHTML = `<div style="padding:15px;color:var(--text-muted);display:flex;align-items:center;gap:10px;font-size:13px;background:rgba(0,0,0,0.2);border-radius:10px;">📄 <span>PDF Document: ${paperData.filename}</span></div>`;
+            previewContainer.innerHTML = `<div style="padding:15px;color:var(--on-surface-variant);display:flex;align-items:center;gap:10px;font-size:13px;background:rgba(0,0,0,0.04);border:1px solid rgba(0,0,0,0.06);border-radius:10px;">📄 <span>PDF Document: ${paperData.filename}</span></div>`;
             previewContainer.style.display = "flex";
           }
           
@@ -248,7 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
             previewContainer.innerHTML = `<img src="${paperData.filepath}" class="document-preview-image" alt="Uploaded Document"/>`;
             previewContainer.style.display = "flex";
           } else {
-            previewContainer.innerHTML = `<div style="padding:15px;color:var(--text-muted);display:flex;align-items:center;gap:10px;font-size:13px;background:rgba(0,0,0,0.2);border-radius:10px;">📄 <span>PDF Document: ${paperData.filename}</span></div>`;
+            previewContainer.innerHTML = `<div style="padding:15px;color:var(--on-surface-variant);display:flex;align-items:center;gap:10px;font-size:13px;background:rgba(0,0,0,0.04);border:1px solid rgba(0,0,0,0.06);border-radius:10px;">📄 <span>PDF Document: ${paperData.filename}</span></div>`;
             previewContainer.style.display = "flex";
           }
         } catch(err) {

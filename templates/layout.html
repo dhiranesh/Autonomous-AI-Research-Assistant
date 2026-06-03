@@ -6,11 +6,12 @@
     <title>Autonomous AI Research Assistant</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
   </head>
   <body>
     <div class="app">
+      {% if session.get('username') %}
       <aside class="sidebar">
         <div class="brand">🤖 Research AI</div>
         <nav>
@@ -18,7 +19,8 @@
           <a href="/logout">🚪 Logout</a>
         </nav>
       </aside>
-      <main class="main">
+      {% endif %}
+      <main class="main {% if not session.get('username') %}main-full{% endif %}">
         {% block content %}{% endblock %}
       </main>
     </div>
