@@ -1,0 +1,98 @@
+{% extends "layout.html" %} {% block content %}
+<div class="header">
+  <h1>📚 Research Assistant Dashboard</h1>
+  <div class="user">👤 {{ username }}</div>
+</div>
+
+<div id="message"></div>
+
+<div class="controls">
+  <div class="card upload-card">
+    <h3>📤 Upload Document</h3>
+    <form id="upload-form">
+      <div class="file-upload-wrapper">
+        <div class="file-upload-icon">📁</div>
+        <div class="file-upload-text">Drag & drop or click to choose file</div>
+        <div class="file-upload-text muted" style="font-size: 11px; margin-top: 4px;">PDF, PNG, JPG, JPEG, WEBP</div>
+        <input type="file" name="file" accept="application/pdf,image/png,image/jpeg,image/webp" required />
+      </div>
+      <button type="submit" class="btn">Process Document</button>
+      <div id="upload-status" class="muted-status" style="margin-top: 12px; display: none;"></div>
+    </form>
+  </div>
+
+  <div class="card papers-card">
+    <h3>📋 Uploaded Documents</h3>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search files by name..." />
+    </div>
+    <ul id="papers-list">
+      {% for p in papers %}
+      <li data-id="{{ p.id }}">
+        <div class="paper-info-block">
+          {% if p.is_image %}
+          <div class="paper-badge image">🖼️</div>
+          {% else %}
+          <div class="paper-badge pdf">📄</div>
+          {% endif %}
+          <div class="paper-details">
+            <div class="paper-name" title="{{ p.filename }}">{{ p.filename }}</div>
+            <div class="meta">
+              <span>📅 {{ p.created_at[:10] }}</span>
+              <span>👤 {{ p.uploaded_by }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn small summarize">📝 Summarize</button>
+          <button class="btn small chat">💬 Chat</button>
+          <button class="btn small export">📄 Export Brief</button>
+          <button class="btn small danger delete">🗑️ Delete</button>
+        </div>
+      </li>
+      {% else %}
+      <li style="padding: 30px; text-align: center; color: var(--text-muted); flex-direction: column; gap: 10px;">
+        <div>📁</div>
+        <div>No documents uploaded yet. Upload a PDF or an Image to get started!</div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<!-- Unified Sliding Side-Drawer -->
+<div id="detail-drawer" class="detail-drawer closed">
+  <div class="drawer-header">
+    <div class="drawer-title-block">
+      <h3 id="drawer-filename">Document Details</h3>
+    </div>
+    <button id="close-drawer" class="close-btn" title="Close Panel">✕</button>
+  </div>
+
+  <!-- Tabs Navigation -->
+  <div class="drawer-tabs">
+    <button class="drawer-tab active" data-tab="summary">📋 Summary</button>
+    <button class="drawer-tab" data-tab="chat">💬 Chat</button>
+  </div>
+
+  <!-- Shared Preview Area -->
+  <div id="drawer-preview" class="document-preview-container" style="display: none; margin: 15px 20px 0 20px;"></div>
+
+  <!-- Drawer Body -->
+  <div class="drawer-body">
+    <!-- Summary Tab Content -->
+    <div id="tab-summary" class="tab-content">
+      <div id="summary-content" class="summary-scroll-content markdown-body"></div>
+    </div>
+
+    <!-- Chat Tab Content -->
+    <div id="tab-chat" class="tab-content hidden">
+      <div id="chat-history" class="chat-history"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" placeholder="Ask a question about this document..." autocomplete="off" />
+        <button class="btn small" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

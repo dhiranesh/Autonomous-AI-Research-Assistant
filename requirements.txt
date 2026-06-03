@@ -1,0 +1,4 @@
+flask>=2.0
+PyPDF2
+werkzeug
+requests

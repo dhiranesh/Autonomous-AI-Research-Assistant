@@ -1,0 +1,54 @@
+{% extends "layout.html" %} {% block content %}
+<div class="header">
+  <h1>Dashboard</h1>
+  <div class="user">Signed in as {{ username }}</div>
+</div>
+
+<div class="controls">
+  <div class="card upload-card">
+    <h3>Upload Paper</h3>
+    <form id="upload-form">
+      <input type="file" name="file" accept="application/pdf" />
+      <button type="submit" class="btn">Upload</button>
+    </form>
+  </div>
+  <div class="card papers-card">
+    <h3>Uploaded Papers</h3>
+    <ul id="papers-list">
+      {% for p in papers %}
+      <li data-id="{{ p.id }}">
+        <strong>{{ p.filename }}</strong>
+        <div class="meta">
+          Uploaded: {{ p.created_at }} by {{ p.uploaded_by }}
+        </div>
+        <div class="actions">
+          <button class="btn summarize">Summarize</button>
+          <button class="btn chat">Chat</button>
+        </div>
+      </li>
+      {% else %}
+      <li>No papers yet</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<div id="chat-panel" class="chat-panel hidden">
+  <div class="chat-header">
+    <button id="close-chat" class="btn small">Close</button>
+    <h3 id="chat-title">Chat</h3>
+  </div>
+  <div id="chat-history" class="chat-history"></div>
+  <form id="chat-form" class="chat-form">
+    <input id="chat-input" placeholder="Ask a question about the paper..." />
+    <button class="btn">Send</button>
+  </form>
+</div>
+
+<div id="summary-panel" class="summary-panel hidden card">
+  <button id="close-summary" class="btn small">Close</button>
+  <h3>Summary</h3>
+  <div id="summary-content"></div>
+</div>
+
+{% endblock %}

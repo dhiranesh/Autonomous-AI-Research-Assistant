@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Autonomous AI Research Assistant</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">🤖 Autonomous AI</div>
+        <nav>
+          <a href="/dashboard">📊 Dashboard</a>
+          <a href="#" id="upload-link">📤 Upload PDF</a>
+          <a href="/logout">🚪 Logout</a>
+        </nav>
+      </aside>
+      <main class="main">{% block content %}{% endblock %}</main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
